@@ -1,0 +1,145 @@
+[
+  {
+    "filename": "Source_1_Google_Metrics",
+    "title": "Accuracy and Recall",
+    "publisher": "Google - Machine Learning Crash Course",
+    "original_title": "Classification: Accuracy, recall, precision, and related metrics",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    "retrieved": "December 5, 2026",
+    "scope": "Published-source excerpt: opening, Accuracy, and Recall sections. Navigation, other metrics, illustrations, and exercises omitted. Equations rendered as equivalent linear expressions; whitespace normalized.",
+    "license": "Text adapted from Google for Developers, licensed under Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/. Site terms: https://developers.google.com/terms/site-policies. No Google endorsement is implied.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "True and false positives and negatives are used to calculate several useful metrics for evaluating models. Which evaluation metrics are most meaningful depends on the specific model and the specific task, the cost of different misclassifications, and whether the dataset is balanced or imbalanced."
+      },
+      {
+        "kind": "paragraph",
+        "text": "All of the metrics in this section are calculated at a single fixed threshold, and change when the threshold changes. Very often, the user tunes the threshold to optimize one of these metrics."
+      },
+      {
+        "kind": "heading",
+        "text": "Accuracy"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Accuracy is the proportion of all classifications that were correct, whether positive or negative. It is mathematically defined as:"
+      },
+      {
+        "kind": "formula",
+        "text": "Accuracy = correct classifications / total classifications = (TP + TN) / (TP + TN + FP + FN)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "In the spam classification example, accuracy measures the fraction of all emails correctly classified."
+      },
+      {
+        "kind": "paragraph",
+        "text": "A perfect model would have zero false positives and zero false negatives, and therefore an accuracy of 1.0, or 100%."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Because it incorporates all four outcomes from the confusion matrix (TP, FP, TN, FN), given a balanced dataset, with similar numbers of examples in both classes, accuracy can serve as a coarse-grained measure of model quality. For this reason, it is often the default evaluation metric used for generic or unspecified models carrying out generic or unspecified tasks."
+      },
+      {
+        "kind": "paragraph",
+        "text": "However, when the dataset is imbalanced, or where one kind of mistake (FN or FP) is more costly than the other, which is the case in most real-world applications, it's better to optimize for one of the other metrics instead."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For heavily imbalanced datasets, where one class appears very rarely, say 1% of the time, a model that predicts negative 100% of the time would score 99% on accuracy, despite being useless."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Note: In machine learning (ML), words like recall , precision , and accuracy have mathematical definitions that may differ from, or be more specific than, more commonly used meanings of the word."
+      },
+      {
+        "kind": "heading",
+        "text": "Recall, or true positive rate"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The true positive rate (TPR) , or the proportion of all actual positives that were classified correctly as positives, is also known as recall ."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Recall is mathematically defined as:"
+      },
+      {
+        "kind": "formula",
+        "text": "Recall = correctly classified actual positives / all actual positives = TP / (TP + FN)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "False negatives are actual positives that were misclassified as negatives, which is why they appear in the denominator. In the spam classification example, recall measures the fraction of spam emails that were correctly classified as spam. This is why another name for recall is probability of detection : it answers the question \"What fraction of spam emails are detected by this model?\""
+      },
+      {
+        "kind": "paragraph",
+        "text": "A hypothetical perfect model would have zero false negatives and therefore a recall (TPR) of 1.0, which is to say, a 100% detection rate."
+      },
+      {
+        "kind": "paragraph",
+        "text": "In an imbalanced dataset where the number of actual positives is very low, recall is a more meaningful metric than accuracy because it measures the ability of the model to correctly identify all positive instances. For applications like disease prediction, correctly identifying the positive cases is crucial. A false negative typically has more serious consequences than a false positive. For a concrete example comparing recall and accuracy metrics, see the notes in the definition of recall ."
+      }
+    ],
+    "case_note": "Case connection (Maggie Parkhurst): The source uses binary examples. For this twelve-species case, calculate overall top-1 accuracy and then recall separately for each reference species. The labels are supplied community identifications. Evaluate the fixed predictions; do not tune thresholds or discard difficult photographs."
+  },
+  {
+    "filename": "Source_2_scikit_learn_Confusion_Matrix",
+    "title": "Confusion Matrix Documentation",
+    "publisher": "scikit-learn developers",
+    "original_title": "sklearn.metrics.confusion_matrix",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+    "retrieved": "December 5, 2026",
+    "scope": "Published technical-documentation excerpt: signature, definition, selected parameters, and first example. Other sections and illustrations omitted. Mathematical subscripts use bracket notation; whitespace normalized.",
+    "license": "BSD 3-Clause License\n\nCopyright (c) 2007-2026 The scikit-learn developers.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+    "blocks": [
+      {
+        "kind": "code",
+        "text": "confusion_matrix(y_true, y_pred, *, labels=None,\n                 sample_weight=None, normalize=None)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Compute confusion matrix to evaluate the accuracy of a classification."
+      },
+      {
+        "kind": "paragraph",
+        "text": "By definition a confusion matrix C is such that C[i, j] is equal to the number of observations known to be in group i and predicted to be in group j ."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Thus in binary classification, the count of true negatives is C[0, 0] , false negatives is C[1, 0] , true positives is C[1, 1] and false positives is C[0, 1] ."
+      },
+      {
+        "kind": "heading",
+        "text": "Selected parameters"
+      },
+      {
+        "kind": "paragraph",
+        "text": "y_true array-like of shape (n_samples,): Ground truth (correct) target values."
+      },
+      {
+        "kind": "paragraph",
+        "text": "y_pred array-like of shape (n_samples,): Estimated targets as returned by a classifier."
+      },
+      {
+        "kind": "paragraph",
+        "text": "labels array-like of shape (n_classes,), default=None: List of labels to index the matrix. This may be used to reorder or select a subset of labels. If None is given, those that appear at least once in y_true or y_pred are used in sorted order."
+      },
+      {
+        "kind": "paragraph",
+        "text": "normalize {\u2018true', \u2018pred', \u2018all'}, default=None: Normalizes confusion matrix over the true (rows), predicted (columns) conditions or all the population. If None, confusion matrix will not be normalized."
+      },
+      {
+        "kind": "heading",
+        "text": "Example from the documentation"
+      },
+      {
+        "kind": "code",
+        "text": ">>> from sklearn.metrics import confusion_matrix\n>>> y_true = [2, 0, 2, 2, 0, 1]\n>>> y_pred = [0, 0, 2, 2, 0, 2]\n>>> confusion_matrix(y_true, y_pred)\narray([[2, 0, 0],\n       [0, 0, 1],\n       [1, 0, 2]])"
+      }
+    ],
+    "case_note": "Case connection (Maggie Parkhurst): Use class indices from classes.csv as the labels argument so both axes retain all twelve species. Rows represent supplied reference species and columns represent predicted species. The example above is from the documentation and is unrelated to the bird-case answers.",
+    "license_url": "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING"
+  }
+]

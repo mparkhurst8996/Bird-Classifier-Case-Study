@@ -1,0 +1,24 @@
+{
+  "origin": "DS 4002 Group SM bird project, Maggie Parkhurst and Shriya Ramaka",
+  "source_repository": "https://github.com/shriyaramaka/DS4002-SLMB/tree/main/Project_3",
+  "source_snapshot": "Project_3(2).zip supplied November 29, 2026",
+  "case_prepared_on": "2026-12-05",
+  "source_analysis_manifest_sha256": "9bb821bf548c5cc737f4ef3df1e74bd8dff358fb0d66233776fe6ffbc21229c6",
+  "source_model_predictions_sha256": "0cf93c224a47bcfdec1edc3e12f2cbbd343fc5b053d6ab1e2564db015fb7ec86",
+  "source_baseline_predictions_sha256": "778c0b7576e0bae2ffa060fb1920b7373ae530acada9a59112e552d8cd27fe2d",
+  "source_model_config_sha256": "d7b8fad6b6a4093a5f2200b772e6dd85f11d613a72c367638eea7b2af70acf8a",
+  "source_checkpoint_sha256": "5da5ba0a39eaddf983f5a3e484043ea8c788779f978df7ee0432c90c1915cd3d",
+  "images": 119,
+  "species": 12,
+  "source_analysis_images": 467,
+  "training": "Frozen backbone. Validation accuracy selects settings; ties favor earlier epoch then lower learning rate. No test-set tuning.",
+  "changes": [
+    "Only original test photographs are packaged; image bytes remain unchanged.",
+    "Reference and predicted taxon IDs are preserved through the supplied class mapping.",
+    "Paths are flattened to Data/images/<photo_id>.jpg.",
+    "Observer IDs become stable case-specific grouping codes.",
+    "Correctness columns, aggregate answers, dates, and locality text are omitted.",
+    "No confidence column is supplied because the final model output contains no confidence scores."
+  ],
+  "label_caveat": "Community reference labels, not independently expert-confirmed truth."
+}
